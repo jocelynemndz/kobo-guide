@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 a gift for naty</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;600&family=Pacifico&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #faf8f3 0%, #f5f0e8 100%);
+            color: #3d2f24;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* GIFT WRAPPER STYLES */
+        #gift-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f4c28 0%, #1a6b3f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 1s ease-out;
+            cursor: pointer;
+        }
+        
+        #gift-wrapper.unwrapping {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .ribbon-image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+            z-index: 2;
+        }
+        
+        .gift-tag {
+            position: absolute;
+            top: 50%;
+            right: 18%;
+            transform: translateY(-20px) rotate(5deg);
+            animation: swing 2.5s ease-in-out infinite;
+            transform-origin: top center;
+            filter: drop-shadow(0 8px 25px rgba(0,0,0,0.4));
+            z-index: 1;
+        }
+        
+        @keyframes swing {
+            0%, 100% { transform: translateY(-20px) rotate(3deg); }
+            50% { transform: translateY(-20px) rotate(7deg); }
+        }
+        
+        .tag-image {
+            width: 500px;
+            height: auto;
+            display: block;
+        }
+        
+        .click-hint {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.3em;
+            animation: pulse 2s ease-in-out infinite;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            white-space: nowrap;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        /* CONFETTI STYLES */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f00;
+            position: absolute;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* MAIN CONTENT STYLES */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 20px 80px;
+            background: linear-gradient(180deg, rgba(210,180,140,0.15) 0%, rgba(210,180,140,0) 100%);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: bounce-slow 2s ease-in-out infinite;
+        }
+        
+        .scroll-indicator-text {
+            color: #a0826d;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .scroll-arrow {
+            color: #a0826d;
+            font-size: 1.5em;
+            opacity: 0.8;
+        }
+        
+        @keyframes bounce-slow {
+            0%, 100% {
+                transform: translate(-50%, 0);
+            }
+            50% {
+                transform: translate(-50%, 10px);
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #8b6f47;
+            text-shadow: 1px 1px 2px rgba(139,111,71,0.1);
+            font-weight: 600;
+        }
+        
+        .hero .message {
+            font-size: 1.2em;
+            color: #5a4a3a;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        section {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(160,130,109,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(160,130,109,0.15);
+        }
+        
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2em;
+            color: #8b6f47;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(160,130,109,0.3);
+            font-weight: 600;
+        }
+        
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4em;
+            color: #a0826d;
+            margin: 30px 0 15px;
+            font-weight: 600;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+        
+        strong {
+            color: #8b6f47;
+            font-weight: 600;
+        }
+        
+        a {
+            color: #a0826d;
+            text-decoration: none;
+            border-bottom: 1px dotted #a0826d;
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: #8b6f47;
+            border-bottom: 1px solid #8b6f47;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        .book-card {
+            background: rgba(210,180,140,0.15);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(160,130,109,0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .book-card::after {
+            content: "click to learn more ↓";
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 0.75em;
+            color: #a0826d;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .book-card.expanded::after {
+            content: "click to collapse ↑";
+            bottom: 10px;
+        }
+        
+        .book-card:hover {
+            background: rgba(160,130,109,0.25);
+            transform: scale(1.05);
+            border-color: rgba(139,111,71,0.5);
+            box-shadow: 0 8px 20px rgba(139,111,71,0.2);
+        }
+        
+        .book-card.expanded {
+            background: linear-gradient(135deg, rgba(210,180,140,0.3) 0%, rgba(160,130,109,0.25) 100%);
+            border-color: rgba(139,111,71,0.5);
+        }
+        
+        .book-cover {
+            width: 120px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .book-info {
+            flex: 1;
+            min-width: 0;
+            padding-bottom: 35px;
+        }
+        
+        .book-card .book-title {
+            font-weight: 600;
+            color: #8b6f47;
+            margin-bottom: 5px;
+        }
+        
+        .book-card .book-author {
+            font-size: 0.9em;
+            color: #a0826d;
+            font-style: italic;
+        }
+        
+        .book-card .book-summary {
+            font-size: 0.85em;
+            color: #5a4a3a;
+            margin-top: 12px;
+            line-height: 1.5;
+            opacity: 0.9;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, margin-top 0.3s ease;
+        }
+        
+        .book-card.expanded .book-summary {
+            max-height: 200px;
+            margin-top: 12px;
+        }
+        
+        .book-card .goodreads-link {
+            font-size: 0.85em;
+            color: #a0826d;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            display: inline-block;
+            border-bottom: 1px dotted #a0826d;
+            text-decoration: none;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, margin-top 0.3s ease, margin-bottom 0.3s ease;
+        }
+        
+        .book-card.expanded .goodreads-link {
+            max-height: 50px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .download-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #a0826d 0%, #8b6f47 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            text-decoration: none;
+            margin-top: 10px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(139,111,71,0.3);
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        
+        .book-card.expanded .download-button {
+            max-height: 50px;
+            opacity: 1;
+        }
+        
+        .download-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139,111,71,0.4);
+            border-bottom: none;
+        }
+        
+        .book-card .goodreads-link:hover {
+            color: #8b6f47;
+            border-bottom-color: #8b6f47;
+        }
+        
+        .steps {
+            background: rgba(210,180,140,0.15);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .steps ol {
+            margin-left: 20px;
+        }
+        
+        .steps li {
+            margin-bottom: 15px;
+            padding-left: 10px;
+        }
+        
+        .screenshot {
+            width: 100%;
+            max-width: 300px;
+            margin: 15px auto;
+            display: block;
+            border-radius: 8px;
+        }
+        
+        .highlight {
+            background: rgba(210,180,140,0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #8b6f47;
+        }
+        
+        .emoticon {
+            font-size: 1.2em;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 20px 20px;
+            font-style: italic;
+            color: #a0826d;
+        }
+        
+        .signature {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(160,130,109,0.2);
+            font-size: 0.9em;
+            color: #a0826d;
+            transition: all 0.3s ease;
+            font-style: italic;
+        }
+        
+        .signature:hover {
+            color: #8b6f47;
+            transform: scale(1.05);
+        }
+        
+        .signature .heart {
+            color: #d4a574;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            font-style: normal;
+        }
+        
+        code {
+            background: rgba(210,180,140,0.25);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #8b6f47;
+        }
+        
+        .screensaver-examples {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .screensaver-examples img {
+            width: 200px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(139,111,71,0.2);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .screensaver-examples img:hover {
+            transform: scale(1.05);
+        }
+        
+        .examples-caption {
+            text-align: center;
+            font-size: 0.9em;
+            color: #a0826d;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+        }
+        
+        .quiz-container {
+            background: rgba(210,180,140,0.2);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .quiz-question {
+            font-size: 1.2em;
+            color: #8b6f47;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .quiz-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .quiz-button {
+            background: linear-gradient(135deg, #a0826d 0%, #8b6f47 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(139,111,71,0.3);
+        }
+        
+        .quiz-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139,111,71,0.4);
+        }
+        
+        .steps-container {
+            display: none;
+        }
+        
+        .steps-container.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .callout-box {
+            background: linear-gradient(135deg, rgba(210,180,140,0.3) 0%, rgba(160,130,109,0.2) 100%);
+            border-left: 4px solid #8b6f47;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(139,111,71,0.15);
+        }
+        
+        .callout-box p {
+            margin: 0;
+            font-size: 1.1em;
+            color: #3d2f24;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            section {
+                padding: 25px;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .book-card {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .book-cover {
+                width: 150px;
+                height: 225px;
+            }
+            
+            .gift-box {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- GIFT WRAPPER -->
+    <div id="gift-wrapper" onclick="unwrapGift()">
+        <img src="https://i.imgur.com/mOOPV63.png" class="ribbon-image" alt="ribbon">
+        
+        <div class="gift-tag">
+            <img src="https://i.imgur.com/ONqmon1.png" class="tag-image" alt="to naty from jocy">
+        </div>
+        
+        <div class="click-hint">✨ click to unwrap ✨</div>
+    </div>
+    
+    <audio id="background-music" loop>
+        <source src="https://drive.google.com/uc?export=download&id=1iKlFBpInnVeMzXSZCSl3wXOBJAIdA5_5" type="audio/mpeg">
+    </audio>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="hero">
+            <div>
+                <h1>📖 your kobo libra colour guide</h1>
+                <div class="message">
+                    <p>merry christmas and welcome to your kobo libra colour!</p>
+                    <p>your life is about to change (and so is your reading goal).</p>
+                    <p>let's address some questions you might have.</p>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span class="scroll-indicator-text">⋆⭒˚.⋆ scroll down to explore ⋆⭒˚.⋆</span>
+                <span class="scroll-arrow">↓</span>
+            </div>
+        </div>
+
+        <section>
+            <h2>📚 your starter collection</h2>
+            <p>here are a few of the highest rated books on your tbr to get you started <span class="emoticon">(✿◠‿◠)</span></p>
+            
+            <div class="books-grid">
+                <div class="book-card" onclick="this.classList.toggle('expanded')">
+                    <img src="https://i.imgur.com/E9x7oMR.jpeg" class="book-cover" alt="A Short Stay in Hell">
+                    <div class="book-info">
+                        <div class="book-title">a short stay in hell</div>
+                        <div class="book-author">steven l. peck</div>
+                        <div class="book-summary">a mind-bending philosophical tale about eternity, libraries, and the nature of existence. perfect for readers who love thought experiments wrapped in fiction.</div>
+                        <a href="https://www.goodreads.com/book/show/13456414-a-short-stay-in-hell" target="_blank" class="goodreads-link" onclick="event.stopPropagation(); return true;">open in goodreads →</a>
+                        <a href="https://drive.google.com/uc?export=download&id=1jKwwmHFPlRhMTtyWdJjuwV28WQPZtFim" class="download-button" onclick="event.stopPropagation(); return true;">📥 download epub</a>
+                    </div>
+                </div>
+                <div class="book-card" onclick="this.classList.toggle('expanded')">
+                    <img src="https://i.imgur.com/QiqyTZ1.jpeg" class="book-cover" alt="All the Glimmering Stars">
+                    <div class="book-info">
+                        <div class="book-title">all the glimmering stars</div>
+                        <div class="book-author">mark t. sullivan</div>
+                        <div class="book-summary">a gripping wwii story of resilience and survival following a young woman's journey through one of history's darkest periods.</div>
+                        <a href="https://www.goodreads.com/book/show/123252117-all-the-glimmering-stars" target="_blank" class="goodreads-link" onclick="event.stopPropagation(); return true;">open in goodreads →</a>
+                        <a href="https://drive.google.com/uc?export=download&id=18R-NUsIIHp2quLI1zFvo24KjMRWVoYC0" class="download-button" onclick="event.stopPropagation(); return true;">📥 download epub</a>
+                    </div>
+                </div>
+                <div class="book-card" onclick="this.classList.toggle('expanded')">
+                    <img src="https://i.imgur.com/Rl3HuE6.png" class="book-cover" alt="Project Hail Mary">
+                    <div class="book-info">
+                        <div class="book-title">project hail mary</div>
+                        <div class="book-author">andy weir</div>
+                        <div class="book-summary">a lone astronaut must save humanity in this science-packed, funny, and surprisingly emotional space adventure from the author of the martian.</div>
+                        <a href="https://www.goodreads.com/book/show/54493401-project-hail-mary" target="_blank" class="goodreads-link" onclick="event.stopPropagation(); return true;">open in goodreads →</a>
+                        <a href="https://drive.google.com/uc?export=download&id=130Py6RyqLkkGdVPlsdzPniI_vMVf2sl9" class="download-button" onclick="event.stopPropagation(); return true;">📥 download epub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>how do i access books?</h2>
+            
+            <p><strong>libby:</strong> you can download the app <a href="https://libbyapp.com/" target="_blank">libby</a> on your phone and browse for books you're looking to read. if it's a pretty niche book they usually have it available to borrow, but if it's a more popular book, you can place a hold and you'll get a notif when it's ready for you.</p>
+            
+            <h3>syncing libby books to your kobo:</h3>
+            <div class="steps">
+                <ol>
+                    <li>on your kobo, go to more > settings > overdrive</li>
+                    <li>sign into your toronto public library account</li>
+                    <li>your borrowed libby books will now sync into your kobo</li>
+                </ol>
+            </div>
+            
+            <div class="callout-box">
+                <p><strong>okay, but what about the files you've just downloaded?</strong> how do you send them to your kobo? let's delve into that below ↓</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>sending books to your kobo</h2>
+            
+            <p>so ebooks (kindles and kobos) both use the file .epub. so both can be used to read on ebook devices. however, you'll notice that the kobo has nifty features like how long it might take you to finish your book or your current chapter. it also has the progress bar and percentage of the book you've read only if you specifically have a .kepub file (ugh another file, i know). lucky for us, it's easy to convert from epub to kepub and send it to your kobo. thank god for technical people because they built a tool called djazz (<a href="https://send.djazz.se/" target="_blank">https://send.djazz.se/</a>).</p>
+            
+            <h3>how to use djazz:</h3>
+            
+            <div class="steps">
+                <ol>
+                    <li>open the website on your kobo. you can access the web on kobo by clicking 'more' in the bottom right, then clicking 'beta features'. this will open up a menu of beta features. the first will say 'web browser'. press on start to access the web and navigate to <a href="https://send.djazz.se/" target="_blank">https://send.djazz.se/</a>.</li>
+                    
+                    <li>when you open djazz on your kobo you will see a 4 character alphanumeric code.</li>
+                    
+                    <li>open the website on your computer by navigating to <a href="https://send.djazz.se/" target="_blank">https://send.djazz.se/</a>. type this code on your kobo into the djazz on your computer.</li>
+                    
+                    <li>click "choose file" to select whichever epub file you want to send.</li>
+                    
+                    <li>make sure only <span class="highlight">kepubify</span> <i>kobo only</i> is selected and nothing else. click the 'upload and send" button.</li>
+                    
+                    <li style="list-style: none; margin-left: -30px; padding-left: 0;">
+                        <img src="https://i.imgur.com/WE62wrP.png" class="screenshot" alt="Kepubify checkbox selected">
+                    </li>
+                    
+                    <li>give it a few seconds and you'll see the file appear on your kobo. click on the name of the file to download it and you're done! the book will now be in your bookshelf.</li>
+                </ol>
+            </div>
+            
+            <p>okay so the technical and basic reading stuff is out the way! let's get cute!</p>
+        </section>
+
+        <section>
+            <h2>how can i set a cute screensaver?</h2>
+            
+            <div class="screensaver-examples">
+                <img src="https://i.pinimg.com/1200x/52/e1/1f/52e11fd21dcc63ef85d39a337a991134.jpg" alt="screensaver example 1" onclick="openLightbox(this.src)">
+                <img src="https://i.pinimg.com/1200x/91/a8/ee/91a8ee2640f09ca044ff9773c2c09416.jpg" alt="screensaver example 2" onclick="openLightbox(this.src)">
+                <img src="https://i.pinimg.com/1200x/c4/ef/93/c4ef937a7797814341220fa8f4cc3180.jpg" alt="screensaver example 3" onclick="openLightbox(this.src)">
+            </div>
+            <div class="examples-caption">some inspo for your screensaver ✨ (click to expand)</div>
+            
+            <div class="quiz-container">
+                <div class="quiz-question">how do you want to get your screensaver?</div>
+                <div class="quiz-buttons">
+                    <button class="quiz-button" onclick="showSteps('create')">🎨 create my own in canva</button>
+                    <button class="quiz-button" onclick="showSteps('find')">🔍 find a cute one online</button>
+                </div>
+            </div>
+            
+            <div id="create-steps" class="steps-container">
+                <div class="steps">
+                    <ol>
+                        <li>open canva or whatever editing app you like and create a new graphic with the size: 1264 x 1680 px. now create your screensaver! here's <a href="https://www.canva.com/design/DAG7Dyo5MGk/d2h6HSDTf8VwvyYoTwJoUQ/edit?utm_content=DAG7Dyo5MGk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank">a link to mine</a> so you can use as a template (don't worry it's a copy of my og design so change everything and anything)</li>
+                        
+                        <li>export the canva design as a png</li>
+                        
+                        <li>connect your kobo to your computer</li>
+                        
+                        <li>open your kobo's internal storage and find the hidden folder named <code>.kobo</code> (on mac, you might need to press <code>command + shift + .</code> to show hidden files).</li>
+                        
+                        <li>inside the <code>.kobo</code> folder, create a new folder and name it "screensaver" (all lowercase).</li>
+                        
+                        <li>copy your custom image into the "screensaver" folder.</li>
+                        
+                        <li>eject your kobo from your computer.</li>
+                        
+                        <li>on your kobo, go to more > settings > energy saving & privacy.</li>
+                        
+                        <li>turn on both "show current read" and "show book covers full screen"</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div id="find-steps" class="steps-container">
+                <div class="steps">
+                    <ol>
+                        <li>find a cute image you love on pinterest, tumblr, or wherever! save it to your computer. make sure it's a good resolution (at least 1264 x 1680 px is ideal, but any decent size will work)</li>
+                        
+                        <li>connect your kobo to your computer</li>
+                        
+                        <li>open your kobo's internal storage and find the hidden folder named <code>.kobo</code> (on mac, you might need to press <code>command + shift + .</code> to show hidden files).</li>
+                        
+                        <li>inside the <code>.kobo</code> folder, create a new folder and name it "screensaver" (all lowercase).</li>
+                        
+                        <li>copy your image into the "screensaver" folder.</li>
+                        
+                        <li>eject your kobo from your computer.</li>
+                        
+                        <li>on your kobo, go to more > settings > energy saving & privacy.</li>
+                        
+                        <li>turn on both "show current read" and "show book covers full screen"</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+            <img id="lightbox-img" src="" alt="expanded screensaver">
+        </div>
+
+        <div class="footer">
+            <div class="signature">
+                made with <span class="heart">❤️</span> for naty
+                <br>
+                <span style="font-size: 0.9em; margin-top: 5px; display: block;">by jocelyne mendez-guzman</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function unwrapGift() {
+            const wrapper = document.getElementById('gift-wrapper');
+            const music = document.getElementById('background-music');
+            
+            // Start playing music at 30% volume
+            music.volume = 0.3;
+            music.play();
+            
+            // Create confetti
+            const colors = ['#d32f2f', '#0f4c28', '#FFD700', '#FF69B4', '#00CED1', '#FF6347'];
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = Math.random() * 100 + 'vh';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.3 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    wrapper.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 10);
+            }
+            
+            // Unwrap after confetti starts
+            setTimeout(() => {
+                wrapper.classList.add('unwrapping');
+                setTimeout(() => wrapper.style.display = 'none', 1000);
+            }, 1000);
+        }
+        
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+        
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+        
+        function showSteps(type) {
+            // Hide both containers first
+            document.getElementById('create-steps').classList.remove('active');
+            document.getElementById('find-steps').classList.remove('active');
+            
+            // Show the selected one
+            if (type === 'create') {
+                document.getElementById('create-steps').classList.add('active');
+            } else {
+                document.getElementById('find-steps').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
